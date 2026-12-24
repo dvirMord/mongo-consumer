@@ -34,4 +34,31 @@ public static class Constants
         public const string MongoFailed = "MongoDB connection failed, database {Database}: {Error}";
         public const string MongoCollectionMissing = "MongoDB database {Database} has no {Collection} collection. Check the name, or run create-indexes.js.";
     }
+
+    public static class PacketFields
+    {
+        public const string DroneId = "DroneId";
+        public const string KlvTime = "PrecisionTimeStamp";
+    }
+
+    public static class TelemetryFields
+    {
+        // name in Kafka -> name in the archive (the names the engine uses)
+        public static readonly Dictionary<string, string> Names = new()
+        {
+            ["SensorLatitude"] = "SensorLatitude",
+            ["SensorLongitude"] = "SensorLongitude",
+            ["SensorTrueAltitude"] = "SensorAltitudeMeters",
+            ["PlatformHeadingAngle"] = "PlatformHeadingDeg",
+            ["PlatformPitchAngle"] = "PlatformPitchDeg",
+            ["PlatformRollAngle"] = "PlatformRollDeg",
+            ["SensorRelativeAzimuthAngle"] = "GimbalAzimuthDeg",
+            ["SensorRelativeElevationAngle"] = "GimbalElevationDeg",
+            ["FrameCenterLatitude"] = "FrameCenterLatitude",
+            ["FrameCenterLongitude"] = "FrameCenterLongitude",
+            ["FrameCenterElevation"] = "FrameCenterElevation",
+            ["SensorHorizontalFieldOfView"] = "HorizontalFovDeg",
+            ["SensorVerticalFieldOfView"] = "VerticalFovDeg"
+        };
+    }
 }
