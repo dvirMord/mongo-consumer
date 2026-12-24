@@ -16,6 +16,7 @@ public static class Constants
     public static class Collections
     {
         public const string TelemetryPackets = "telemetry_packets";
+        public const string RejectedPackets = "rejected_packets";
     }
 
     public static class SettingsMessages

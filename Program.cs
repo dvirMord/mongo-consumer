@@ -12,6 +12,7 @@ builder.Services.AddOptions<MongoOptions>()
     .BindConfiguration(MongoOptions.SectionName)
     .Validate(options => options.IsComplete(), SettingsMessages.MongoSettingsMissing);
 builder.Services.AddSingleton<ConnectionCheck>();
+builder.Services.AddSingleton<PacketStore>();
 
 using var host = builder.Build();
 var logger = host.Services.GetRequiredService<ILogger<Program>>();
